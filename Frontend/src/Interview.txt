@@ -1,0 +1,21 @@
+InterView Prctice ->
+
+1.Virtual Dom 
+Answer: Virtual DOM is a lightweight copy of the Real DOM. 
+React compares it with the previous version 
+and updates only the changed parts of the Real DOM
+
+2. Reconciliation?
+
+Answer:
+
+Reconciliation is React's process of comparing the 
+new Virtual DOM with the previous Virtual
+ DOM and updating only the changed parts of the Real DOM.
+
+
+3.Context API
+
+Answer:Context API allows data to be shared across components
+ without passing props through every intermediate component
+
