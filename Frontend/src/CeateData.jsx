@@ -1,51 +1,50 @@
-﻿import axios from "axios";
+import axios from "axios";
 import { useState } from "react";
 
 function CraeteData() {
-  
   const [name, setName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [mail, setMail] = useState("");
-
- 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (name.trim() === "" || mail.trim() === "") {
-      alert("fillAllFields", "Please fill all fields.");
+    if (name.trim() === "" || lastName.trim() === "" || mail.trim() === "") {
+      alert("Please fill all fields.");
       return;
     }
-    
 
     try {
       const response = await axios.post(
         "http://localhost:5000/create-user",
         {
           name: name,
+          lastName: lastName,
           email: mail,
         }
       );
       setMail("");
       setName("");
+      setLastName("");
       console.log("Success:", response.data, response);
-      alert("createdSuccess", "Post created successfully.");
+      alert("Post created successfully.");
     } catch (error) {
       console.log(error);
-      alert("createError", "Unable to create post. Please try again.");
+      alert(error.response?.data?.message || "Unable to create post. Please try again.");
     }
   };
 
   return (
-    <section className="create-panel">
-      <div className="section-heading">
-       
-        <h2>createData</h2>
+    <section className="p-10 max-w-4xl mx-auto bg-white rounded-lg shadow-md">
+      <div className="text-center mb-8 font-bold text-2xl text-blue-600">
+        <h2>Create Data</h2>
       </div>
 
       <form className="create-form" onSubmit={handleSubmit}>
         <label>
-          <span>Name</span>
+          <span className="m-1 text-xl">Name</span>
           <input
+            className="border border-gray-300 rounded-md p-2 w-50"
             type="text"
             placeholder={"Enter a name"}
             value={name}
@@ -54,17 +53,32 @@ function CraeteData() {
         </label>
 
         <label>
-          <span>Mail</span>
+          <span className="m-1 text-xl">Last Name</span>
           <input
+            className="border border-gray-300 rounded-md p-2 w-50"
+            type="text"
+            placeholder={"Enter a last name"}
+            value={lastName}
+            onChange={(e) => setLastName(e.target.value)}
+          />
+        </label>
+
+        <label>
+          <span className="m-1 text-xl">Mail</span>
+          <input
+            className="border border-gray-300 rounded-md p-2 w-50"
             type="text"
             placeholder={"Enter an email"}
             value={mail}
             onChange={(e) => setMail(e.target.value)}
           />
-         
         </label>
 
-        <button type="submit">Create</button>
+        <button
+          className="bg-blue-400 text-white py-2 px-4 rounded-md hover:bg-blue-600 mt-4"
+          type="submit">
+          Create
+        </button>
       </form>
     </section>
   );
