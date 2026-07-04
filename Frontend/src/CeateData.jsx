@@ -1,7 +1,9 @@
 import axios from "axios";
 import { useState } from "react";
+import { MdDeleteOutline } from "react-icons/md";
 
-function CraeteData() {
+
+function CraeteData({ fetchData }) {
   const [name, setName] = useState("");
   const [lastName, setLastName] = useState("");
   const [mail, setMail] = useState("");
@@ -24,25 +26,26 @@ function CraeteData() {
         }
       );
       setMail("");
-      setName("");
       setLastName("");
-      console.log("Success:", response.data, response);
+      setName("");
+      // console.log("Success:", response.data, response);
       alert("Post created successfully.");
     } catch (error) {
-      console.log(error);
+      // console.log(error);
       alert(error.response?.data?.message || "Unable to create post. Please try again.");
     }
+    fetchData()
   };
 
   return (
     <section className="p-10 max-w-4xl mx-auto bg-white rounded-lg shadow-md">
-      <div className="text-center mb-8 font-bold text-2xl text-blue-600">
+      <div className="text-center mb-8 font-bold text-2xl text-orange-500">
         <h2>Create Data</h2>
       </div>
 
-      <form className="create-form" onSubmit={handleSubmit}>
+      <form className="grid grid-cols-2 gap-2" onSubmit={handleSubmit}>
         <label>
-          <span className="m-1 text-xl">Name</span>
+          <span className="m-1 text-xl text-orange-300">Name</span>
           <input
             className="border border-gray-300 rounded-md p-2 w-50"
             type="text"
@@ -53,7 +56,7 @@ function CraeteData() {
         </label>
 
         <label>
-          <span className="m-1 text-xl">Last Name</span>
+          <span className="m-1 text-xl text-orange-300">Last Name</span>
           <input
             className="border border-gray-300 rounded-md p-2 w-50"
             type="text"
@@ -64,7 +67,7 @@ function CraeteData() {
         </label>
 
         <label>
-          <span className="m-1 text-xl">Mail</span>
+          <span className="m-1 text-xl text-orange-300">Mail</span>
           <input
             className="border border-gray-300 rounded-md p-2 w-50"
             type="text"
@@ -75,7 +78,7 @@ function CraeteData() {
         </label>
 
         <button
-          className="bg-blue-400 text-white py-2 px-4 rounded-md hover:bg-blue-600 mt-4"
+          className="bg-orange-300 text-white py-2 px-4 rounded-md hover:bg-orange-600 mt-4 w-50"
           type="submit">
           Create
         </button>
